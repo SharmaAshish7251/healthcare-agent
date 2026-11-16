@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+node_modules/
+healthcare.db
+healthcare.db-shm
+healthcare.db-wal
+err.txt
+log.txt
+*.log
