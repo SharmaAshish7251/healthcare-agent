@@ -63,7 +63,7 @@ There is no root `package.json`; install and run **backend** and **frontend** se
 - **Node.js** 18+ (tested with Node 26)
 - **npm**
 - For **local AI**: [Ollama](https://ollama.com) running with a compatible model (default seed: `qwen2.5:3b`)
-- For **cloud AI**: OpenAI API key
+- For **cloud AI**: Google AI Studio API key (default provider) or OpenAI API key
 
 ## Quick start
 
@@ -128,7 +128,7 @@ Admin is selected once from the `?mode=admin` query param (no separate auth laye
 - **Doctor registry**: list, add (`name`, `specialty`, `experience`), delete.
 - **Appointment registry**: last 50 appointments, cancel by id.
 - **System settings** (UI):
-  - `model_provider`: `ollama` (local) or `openai` (cloud)
+  - `model_provider`: `google_ai_studio` (default), `openai` (cloud), `omniroute`, or `ollama` (local)
   - `show_main_chat`: `true` (interactive chat on landing) or `false` (hero only)
 
 Additional settings exist in the database and apply to the widget but are **not** editable in the admin UI yet; update them via `PATCH /api/settings` (see [Settings keys](#settings-keys)).
@@ -233,7 +233,7 @@ SQLite file: `backend/healthcare.db` (auto-created).
 
 | Key | Default | Used by |
 |-----|---------|---------|
-| `model_provider` | `ollama` | `agent.js` — `ollama`, `openai`, `omniroute`, or `google_ai_studio` |
+| `model_provider` | `google_ai_studio` | `agent.js` — `google_ai_studio`, `openai`, `omniroute`, or `ollama` |
 | `local_model` | `qwen2.5:3b` | Ollama model name |
 | `cloud_model` | `gpt-4o-mini` | OpenAI model name |
 | `openai_api_key` | from `.env` on first seed | Cloud API auth |

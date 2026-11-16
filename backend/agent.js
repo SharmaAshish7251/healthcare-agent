@@ -301,7 +301,7 @@ async function getChatResponse(messages, language = 'en') {
                 model: settings.google_ai_studio_model,
             },
         };
-        const provider = providers[settings.model_provider] || providers.ollama;
+        const provider = providers[settings.model_provider] || providers.google_ai_studio;
         const client = new OpenAI({ baseURL: provider.baseURL, apiKey: provider.apiKey });
         const model = provider.model;
 

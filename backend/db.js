@@ -31,7 +31,7 @@ db.serialize(() => {
     )`);
 
     // Seed default settings if not exists
-    db.run(`INSERT OR IGNORE INTO settings (key, value) VALUES ('model_provider', 'ollama')`);
+    db.run(`INSERT OR IGNORE INTO settings (key, value) VALUES ('model_provider', 'google_ai_studio')`);
     db.run(`INSERT OR IGNORE INTO settings (key, value) VALUES ('local_model', 'qwen2.5:3b')`);
     db.run(`INSERT OR IGNORE INTO settings (key, value) VALUES ('cloud_model', 'gpt-4o-mini')`);
     db.run(`INSERT OR IGNORE INTO settings (key, value) VALUES ('openai_api_key', '${process.env.OPENAI_API_KEY || ''}')`);

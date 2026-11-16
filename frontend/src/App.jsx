@@ -17,7 +17,7 @@ function App() {
   const [appointments, setAppointments] = useState([]);
   const [doctors, setDoctors] = useState([]);
   const [settings, setSettings] = useState({
-    model_provider: 'ollama',
+    model_provider: 'google_ai_studio',
     local_model: '',
     cloud_model: '',
     openai_api_key: '',
@@ -193,7 +193,7 @@ function App() {
                 </div>
                 <div className="admin-summary-provider">
                   <span className="admin-provider-indicator"></span>
-                  <div><span>AI provider</span><strong>{({ ollama: 'Ollama', openai: 'OpenAI', omniroute: 'OmniRoute', google_ai_studio: 'Google AI Studio' })[settings.model_provider] || 'Ollama'}</strong></div>
+                  <div><span>AI provider</span><strong>{({ ollama: 'Ollama', openai: 'OpenAI', omniroute: 'OmniRoute', google_ai_studio: 'Google AI Studio' })[settings.model_provider] || 'Google AI Studio'}</strong></div>
                 </div>
               </section>
 
