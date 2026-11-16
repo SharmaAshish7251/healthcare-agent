@@ -1,8 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import './index.css';
 import Widget from './Widget.jsx';
-
-const API_BASE = `http://${window.location.hostname}:5000/api`;
+import { API_BASE } from './api.js';
 
 function App() {
   const [view] = useState(() => {

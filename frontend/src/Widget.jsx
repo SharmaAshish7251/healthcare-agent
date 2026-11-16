@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import './index.css';
-
-const API_BASE = `http://${window.location.hostname}:5000/api`;
+import { API_BASE } from './api.js';
 
 export default function Widget({ config = {}, setParentLanguage }) {
   const [isOpen, setIsOpen] = useState(false);

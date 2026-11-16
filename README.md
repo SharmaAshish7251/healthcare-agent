@@ -33,7 +33,7 @@ flowchart LR
 | Frontend | `5173` (Vite dev) | React UI, calls backend on same host at `:5000` |
 | Backend | `5000` (configurable) | REST API, chat agent, SQLite persistence |
 
-The frontend resolves the API as `http://<current-hostname>:5000/api`, so both servers must be reachable from the browser (local dev: run backend on `0.0.0.0:5000` and frontend with `npm run dev`, which uses `--host`).
+The frontend defaults to `http://<current-hostname>:5000/api` for local development. Set the frontend's `VITE_API_URL` environment variable to the backend origin when deploying separately; for example, on Vercel set it to `https://healthcare-agent-gj4f.onrender.com`. Redeploy the frontend after changing this variable.
 
 ## Project structure
 
@@ -100,6 +100,7 @@ Open **http://localhost:5173/**
 |----------|---------|-------------|
 | `PORT` | `5000` | Backend listen port |
 | `OPENAI_API_KEY` | — | Used only to **seed** the `openai_api_key` setting on first DB init; runtime cloud calls read the key from SQLite settings |
+| `VITE_API_URL` | `http://<current-hostname>:5000` | Frontend build-time backend origin; do not include `/api` |
 
 Runtime AI and UI options are stored in the `settings` table and can be changed via `PATCH /api/settings` or the admin UI (where exposed).
 
