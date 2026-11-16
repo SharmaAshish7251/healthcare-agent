@@ -287,7 +287,7 @@ async function getChatResponse(messages, language = 'en') {
             },
             openai: {
                 baseURL: 'https://api.openai.com/v1',
-                apiKey: settings.openai_api_key,
+                apiKey: process.env.OPENAI_API_KEY || settings.openai_api_key,
                 model: settings.cloud_model,
             },
             omniroute: {

@@ -99,7 +99,7 @@ Open **http://localhost:5173/**
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `PORT` | `5000` | Backend listen port |
-| `OPENAI_API_KEY` | — | Used only to **seed** the `openai_api_key` setting on first DB init; runtime cloud calls read the key from SQLite settings |
+| `OPENAI_API_KEY` | — | OpenAI runtime key; takes precedence over the SQLite `openai_api_key` setting (also seeds it on first DB init) |
 | `VITE_API_URL` | `http://<current-hostname>:5000` | Frontend build-time backend origin; do not include `/api` |
 
 Runtime AI and UI options are stored in the `settings` table and can be changed via `PATCH /api/settings` or the admin UI (where exposed).
