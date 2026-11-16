@@ -297,7 +297,7 @@ async function getChatResponse(messages, language = 'en') {
             },
             google_ai_studio: {
                 baseURL: 'https://generativelanguage.googleapis.com/v1beta/openai/',
-                apiKey: settings.google_ai_studio_api_key,
+                apiKey: process.env.GOOGLE_AI_STUDIO_API_KEY || settings.google_ai_studio_api_key,
                 model: settings.google_ai_studio_model,
             },
         };

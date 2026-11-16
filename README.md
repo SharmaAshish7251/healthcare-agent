@@ -100,6 +100,7 @@ Open **http://localhost:5173/**
 |----------|---------|-------------|
 | `PORT` | `5000` | Backend listen port |
 | `OPENAI_API_KEY` | — | OpenAI runtime key; takes precedence over the SQLite `openai_api_key` setting (also seeds it on first DB init) |
+| `GOOGLE_AI_STUDIO_API_KEY` | — | Google AI Studio runtime key; takes precedence over the SQLite `google_ai_studio_api_key` setting |
 | `VITE_API_URL` | `http://<current-hostname>:5000` | Frontend build-time backend origin; do not include `/api` |
 
 Runtime AI and UI options are stored in the `settings` table and can be changed via `PATCH /api/settings` or the admin UI (where exposed).
