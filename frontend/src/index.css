@@ -22,7 +22,7 @@ body {
   background: var(--bg-light);
   color: var(--text-main);
   height: 100vh;
-  width: 100vw;
+  width: 100%;
   overflow: hidden;
   background: radial-gradient(circle at 100% 100%, rgba(79, 70, 229, 0.07), transparent),
               radial-gradient(circle at 0% 0%, rgba(16, 185, 129, 0.07), transparent);
@@ -44,7 +44,22 @@ body {
   flex: 1;
   display: flex;
   flex-direction: column;
+  min-height: 0;
   overflow: hidden;
+}
+
+.patient-view {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.chat-section {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
 }
 
 /* Glass UI */
@@ -646,6 +661,10 @@ body {
 .admin-view :focus-visible { outline: 3px solid rgba(23, 107, 84, 0.38); outline-offset: 2px; }
 
 @media (max-width: 900px) {
+  .hero-section { gap: 28px; padding-inline: clamp(28px, 6vw, 56px); }
+  .hero-content h2 { font-size: clamp(2.8rem, 6vw, 3.6rem); }
+  .hero-content p { font-size: 1.05rem; }
+  .hero-actions { flex-wrap: wrap; gap: 12px; }
   .admin-view { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
   .admin-sidebar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 8px 14px; border-right: 0; border-bottom: 1px solid var(--admin-line); }
   .admin-sidebar-heading, .admin-sidebar-label, .admin-sidebar-footer { display: none; }
@@ -682,6 +701,65 @@ body {
   .admin-table .admin-table-action::before { content: ''; }
   .admin-table .admin-empty-table { display: block; grid-column: 1 / -1; }
   .admin-footer { flex-direction: column; gap: 5px; }
+
+  body { min-width: 320px; height: 100vh; height: 100dvh; }
+  .app-container { min-height: 0; }
+  .top-nav:not(.admin-top-nav) { min-height: 60px; flex: 0 0 auto; gap: 10px; padding: 10px 16px; }
+  .top-nav:not(.admin-top-nav) .nav-left { gap: 10px; }
+  .top-nav:not(.admin-top-nav) .nav-left h1 { font-size: 1.15rem; }
+  .top-nav:not(.admin-top-nav) .status-dot { width: 10px; height: 10px; }
+  .top-nav:not(.admin-top-nav) .btn-primary { min-height: 42px; padding: 8px 12px !important; font-size: 0.8rem !important; }
+
+  .patient-view { overflow-y: auto; overscroll-behavior: contain; }
+  .hero-section {
+    min-height: 100%;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 20px;
+    padding: 26px 20px calc(88px + env(safe-area-inset-bottom));
+  }
+  .hero-content { width: 100%; max-width: none; }
+  .hero-tag { margin-bottom: 16px; padding: 6px 12px; font-size: 0.78rem; }
+  .hero-content h2 { margin-bottom: 16px; font-size: clamp(2.4rem, 11vw, 3.2rem); letter-spacing: -1.3px; }
+  .hero-content p { margin-bottom: 24px; font-size: 1rem; }
+  .hero-actions { display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .hero-actions .btn-primary { min-width: 0; min-height: 48px; padding: 12px 10px; border-radius: 13px; font-size: 0.9rem; }
+  .hero-image { width: 100%; min-height: clamp(120px, 22vh, 170px); }
+  .hero-image img { width: 100%; height: clamp(120px, 22vh, 170px); object-fit: contain; }
+  .chat-section { min-height: 100%; flex: 1 0 auto; }
+  .chat-messages { padding: 20px 14px max(16px, env(safe-area-inset-bottom)); gap: 14px; }
+  .message-wrapper { max-width: 90%; }
+  .message { overflow-wrap: anywhere; padding: 12px 15px; font-size: 0.94rem; }
+
+  .widget-wrapper {
+    left: 12px !important;
+    right: 12px !important;
+    bottom: max(12px, env(safe-area-inset-bottom)) !important;
+    width: auto !important;
+  }
+  .widget-container {
+    width: min(420px, 100%);
+    height: min(650px, calc(100vh - 128px));
+    height: min(650px, calc(100dvh - 128px));
+    margin-bottom: 12px;
+    border-radius: 22px;
+  }
+  .widget-bubble { width: 56px; height: 56px; border-radius: 18px; font-size: 1.45rem; }
+  .widget-header { gap: 10px; padding: 15px; }
+  .widget-header h4 { font-size: 1rem; }
+  .widget-header p { font-size: 0.78rem; }
+  .widget-chat { min-height: 0; padding: 14px; gap: 11px; }
+  .widget-input { padding: 10px 12px; }
+  .input-pill-wrapper { min-width: 0; gap: 6px; padding: 4px 10px; }
+  .input-pill-wrapper input { min-width: 0; padding: 10px 0; font-size: 16px; }
+  .widget-lang-selector { gap: 10px; }
+  .lang-opt-btn { gap: 11px; padding: 12px; border-radius: 14px; }
+  .lang-opt-btn i { width: 38px; height: 38px; flex: 0 0 38px; border-radius: 10px; font-size: 1.1rem; }
+  .lang-info span { font-size: 0.98rem; }
+  .lang-info small { font-size: 0.78rem; }
+  .voice-mic-btn { min-height: 48px; padding: 13px 16px; font-size: 0.92rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
